@@ -1,12 +1,18 @@
 
-import json
 import requests
-from pathlib import Path
+import json
+import time
+import logging
+import os
+from datetime import datetime, timedelta
 
-#Load Opensky credentials
-credentials_path = Path(__file__).parent/"credentials.json"
-CLIENT_ID = ""
-CLIENT_SECRET = ""
+try:
+    import streamlit as st
+    CLIENT_ID = st.secrets["OPENSKY_CLIENT_ID"]
+    CLIENT_SECRET = st.secrets["OPENSKY_CLIENT_SECRET"]
+except Exception:
+    CLIENT_ID = os.getenv("OPENSKY_CLIENT_ID", "")
+    CLIENT_SECRET = os.getenv("OPENSKY_CLIENT_SECRET", "")
 if credentials_path.exists():
     with open(credentials_path, "r") as file:
         credentials = json.load(file)
